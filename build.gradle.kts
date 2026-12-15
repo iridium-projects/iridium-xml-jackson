@@ -1,6 +1,8 @@
 plugins {
-    alias(libs.plugins.iridium.component)
-    alias(libs.plugins.iridium.test)
+    alias(iridiumLibs.plugins.iridium.component)
+    id("iridium.java")
+    id("iridium.publish")
+    id("iridium.test")
 }
 
 iridiumComponent {
@@ -9,26 +11,7 @@ iridiumComponent {
 }
 
 dependencies {
-    api(libs.jackson.dataformat.xml)
+    api(iridiumLibs.jackson.dataformat.xml)
 
     testImplementation("cc.asylum:iridium-codegen")
-}
-
-repositories {
-    mavenCentral()
-}
-
-extensions.configure<PublishingExtension> {
-    repositories.clear()
-    repositories {
-        maven {
-            name = "releases"
-            url = uri("https://maven.iridium4j.io/releases")
-            credentials(PasswordCredentials::class.java)
-        }
-    }
-}
-
-tasks.withType(PublishToMavenRepository::class.java).configureEach {
-    enabled = repository.name == "releases"
 }
