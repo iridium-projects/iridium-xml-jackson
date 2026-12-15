@@ -7,10 +7,16 @@ import cc.asylum.iridium.serialization.SerializationType;
 import cc.asylum.iridium.serialization.xml.XMLMapper;
 import tools.jackson.dataformat.xml.XmlMapper;
 
+/**
+ * {@link XMLMapper} backed by Jackson's XML data format.
+ */
 public final class JacksonXmlMapper implements XMLMapper {
 
   private final XmlMapper xmlMapper;
 
+  /**
+   * Creates a mapper using a default {@link XmlMapper}.
+   */
   public JacksonXmlMapper() {
     final var xmlMapper = XmlMapper.builder()
       .build();
@@ -18,50 +24,89 @@ public final class JacksonXmlMapper implements XMLMapper {
     this(xmlMapper);
   }
 
+  /**
+   * Creates a mapper using the given {@link XmlMapper}.
+   *
+   * @param xmlMapper the Jackson XML mapper to delegate to
+   */
   public JacksonXmlMapper(final XmlMapper xmlMapper) {
     this.xmlMapper = xmlMapper;
   }
 
+  /**
+   * Serializes a value to an XML string.
+   *
+   * @param target the value and its declared type
+   * @return the XML string, or an error if the format is not XML
+   */
   @Override
   public <T> Result<String, Exception> serialize(final SerializationTarget<T> target) {
-    if (target.format() != Serializable.Format.XML) {
-      return Result.err(new IllegalArgumentException(
-          "JacksonXmlMapper cannot serialize format " + target.format()));
-    }
+    return Result.of(() -> {
+      if (target.format() != Serializable.Format.XML) {
+        throw new IllegalArgumentException(
+          "JacksonXmlMapper cannot serialize format " + target.format());
+      }
 
-    return Result.of(() -> xmlMapper.writeValueAsString(target.value()));
+      return xmlMapper.writeValueAsString(target.value());
+    });
   }
 
+  /**
+   * Serializes a value to XML bytes.
+   *
+   * @param target the value and its declared type
+   * @return the XML bytes, or an error if the format is not XML
+   */
   @Override
   public <T> Result<byte[], Exception> serializeBytes(final SerializationTarget<T> target) {
-    if (target.format() != Serializable.Format.XML) {
-      return Result.err(new IllegalArgumentException(
-          "JacksonXmlMapper cannot serialize format " + target.format()));
-    }
+    return Result.of(() -> {
+      if (target.format() != Serializable.Format.XML) {
+        throw new IllegalArgumentException(
+          "JacksonXmlMapper cannot serialize format " + target.format());
+      }
 
-    return Result.of(() -> xmlMapper.writeValueAsBytes(target.value()));
+      return xmlMapper.writeValueAsBytes(target.value());
+    });
   }
 
+  /**
+   * Deserializes XML content into a value.
+   *
+   * @param content the XML string
+   * @param type    the target type and format
+   * @return the deserialized value, or an error if the format is not XML
+   */
   @Override
   public <T> Result<SerializationTarget<T>, Exception> deserialize(
-      final String content,
-      final SerializationType<T> type
+    final String content,
+    final SerializationType<T> type
   ) {
-    if (type.format() != Serializable.Format.XML) {
-      return Result.err(new IllegalArgumentException(
-          "JacksonXmlMapper cannot deserialize format " + type.format()));
-    }
+    return Result.of(() -> {
+      if (type.format() != Serializable.Format.XML) {
+        throw new IllegalArgumentException(
+          "JacksonXmlMapper cannot deserialize format " + type.format());
+      }
 
-    return Result.of(() -> type.wrap(xmlMapper.readValue(content, type.type())));
+      return type.wrap(xmlMapper.readValue(content, type.type()));
+    });
   }
 
+  /**
+   * Deserializes XML bytes into a value.
+   *
+   * @param content the XML bytes
+   * @param type    the target type and format
+   * @return the deserialized value, or an error if the format is not XML
+   */
   @Override
   public <T> Result<SerializationTarget<T>, Exception> deserializeBytes(byte[] content, SerializationType<T> type) {
-    if (type.format() != Serializable.Format.XML) {
-      return Result.err(new IllegalArgumentException(
-        "JacksonXmlMapper cannot deserialize format " + type.format()));
-    }
+    return Result.of(() -> {
+      if (type.format() != Serializable.Format.XML) {
+        throw new IllegalArgumentException(
+          "JacksonXmlMapper cannot deserialize format " + type.format());
+      }
 
-    return Result.of(() -> type.wrap(xmlMapper.readValue(content, type.type())));
+      return type.wrap(xmlMapper.readValue(content, type.type()));
+    });
   }
 }
