@@ -55,7 +55,7 @@ final class JacksonXmlSerializationCodegenTest {
     final Path classes = Files.createDirectories(root.resolve("classes"));
     compile(source, classes);
 
-    assertTrue(Files.exists(classes.resolve("app/gen/FooXmlSerializationTarget.class")));
+    assertTrue(Files.exists(classes.resolve("app/gen/serialization/xml/FooXmlSerializationTarget.class")));
 
     final ClassLoader previous = Thread.currentThread().getContextClassLoader();
     try (URLClassLoader loader = new URLClassLoader(new URL[]{classes.toUri().toURL()}, getClass().getClassLoader())) {
@@ -63,7 +63,7 @@ final class JacksonXmlSerializationCodegenTest {
       final JacksonXmlMapper mapper = new JacksonXmlMapper();
 
       final Class<?> fooType = loader.loadClass("app.Foo");
-      final Class<?> targetType = loader.loadClass("app.gen.FooXmlSerializationTarget");
+      final Class<?> targetType = loader.loadClass("app.gen.serialization.xml.FooXmlSerializationTarget");
       final Object foo = fooType.getConstructor(String.class).newInstance("bar");
 
       @SuppressWarnings("unchecked")
