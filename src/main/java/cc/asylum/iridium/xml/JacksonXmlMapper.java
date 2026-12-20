@@ -69,6 +69,34 @@ public final class JacksonXmlMapper implements XMLMapper {
     });
   }
 
+  @Override
+  public Result<byte[], Exception> serializeBytes(final Object value) {
+    try {
+      return Result.ok(xmlMapper.writeValueAsBytes(value));
+    } catch (final Throwable error) {
+      return errBytes(error);
+    }
+  }
+
+  @Override
+  public Result<String, Exception> serialize(final Object value) {
+    try {
+      return Result.ok(xmlMapper.writeValueAsString(value));
+    } catch (final Throwable error) {
+      return err(error);
+    }
+  }
+
+  @SuppressWarnings({"unchecked", "rawtypes"})
+  private static Result<byte[], Exception> errBytes(final Throwable error) {
+    return (Result) Result.err(error);
+  }
+
+  @SuppressWarnings({"unchecked", "rawtypes"})
+  private static Result<String, Exception> err(final Throwable error) {
+    return (Result) Result.err(error);
+  }
+
   /**
    * Deserializes XML content into a value.
    *
