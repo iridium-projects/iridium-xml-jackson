@@ -1,3 +1,5 @@
+import cc.asylum.iridium.gradle.model.Slots
+
 plugins {
     alias(iridiumLibs.plugins.iridium.component)
     id("iridium.java")
@@ -6,7 +8,7 @@ plugins {
 }
 
 iridiumComponent {
-    provides.set("xml")
+    provides.set(Slots.XML)
     mirrorProcessor.set(true)
 }
 
