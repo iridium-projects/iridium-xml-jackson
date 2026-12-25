@@ -1,10 +1,10 @@
-package cc.asylum.iridium.xml;
+package io.iridium4j.xml;
 
-import cc.asylum.iridium.codegen.Processing;
-import cc.asylum.iridium.codegen.ServiceProvider;
-import cc.asylum.iridium.serialization.Serializable;
-import cc.asylum.iridium.serialization.codegen.SerializationContributor;
-import cc.asylum.iridium.serialization.codegen.SerializationTargetModel;
+import io.iridium4j.codegen.Processing;
+import io.iridium4j.codegen.ServiceProvider;
+import io.iridium4j.serialization.Serializable;
+import io.iridium4j.serialization.codegen.SerializationContributor;
+import io.iridium4j.serialization.codegen.SerializationTargetModel;
 
 import java.util.Set;
 

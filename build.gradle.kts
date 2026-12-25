@@ -1,4 +1,4 @@
-import cc.asylum.iridium.gradle.model.Slots
+import io.iridium4j.gradle.model.Slots
 
 plugins {
     alias(iridiumLibs.plugins.iridium.component)
@@ -15,5 +15,5 @@ iridiumComponent {
 dependencies {
     api(iridiumLibs.jackson.dataformat.xml)
 
-    testImplementation("cc.asylum:iridium-codegen")
+    testImplementation("io.iridium4j:iridium-codegen")
 }
